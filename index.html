@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0991DE">
+<title>AdapArt — Arte & Acessibilidade</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+
+<script>
+  (function() {
+    const savedTheme = localStorage.getItem('theme');
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+      document.documentElement.classList.add('dark-mode');
+    }
+  })();
+</script>
+
+<style>
+:root {
+  --azul-logo: #0991DE;
+  --azul-inst: #1FB5FF;
+  --azul-acinzentado: #7CA3C1;
+  --creme: #E2BD8A;
+  --caqui: #C5B18D;
+  --marrom-escuro: #2B1D14;
+  --bg: #F5F9FC;
+  --white: #FFFFFF;
+  --ink: #183447;
+  --muted: #587080;
+  --line: #D8E7EF;
+  --shadow: 0 8px 24px rgba(9, 145, 222, 0.08);
+  --shadow-hover: 0 12px 32px rgba(9, 145, 222, 0.15);
+  --radius: 20px;
+  --header-text: #FFFFFF;
+  --slogan-text: #E6F6FF;
+  --header-sub: #D4EEFF;
+}
+
+html.dark-mode {
+  --bg: #0F172A;
+  --white: #1E293B;
+  --ink: #E2E8F0;
+  --muted: #94A3B8;
+  --line: #334155;
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  --shadow-hover: 0 12px 32px rgba(0, 0, 0, 0.5);
+  --marrom-escuro: #F1F5F9;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Montserrat', Arial, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; overflow-x: hidden; transition: background-color 0.4s ease, color 0.4s ease; }
+h1, h2, h3, .logo-text { font-family: 'Fredoka', 'Montserrat', sans-serif; font-weight: 700; }
+
+header { background: linear-gradient(135deg, var(--azul-logo) 0%, var(--azul-inst) 100%); color: var(--header-text); padding: 45px 20px; position: relative; overflow: hidden; display: flex; justify-content: center; text-align: center; }
+header::before { content: ''; position: absolute; top: -50%; right: -10%; width: 400px; height: 400px; background: rgba(255, 255, 255, 0.06); border-radius: 50%; pointer-events: none; }
+header::after { content: ''; position: absolute; bottom: -60%; left: -5%; width: 300px; height: 300px; background: rgba(255, 255, 255, 0.04); border-radius: 50%; pointer-events: none; }
+
+.theme-toggle { position: absolute; top: 20px; right: 20px; background: rgba(255, 255, 255, 0.2); border: 1px solid rgba(255, 255, 255, 0.4); color: white; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; cursor: pointer; font-size: 20px; z-index: 10; transition: all 0.3s ease; backdrop-filter: blur(4px); }
+.theme-toggle:hover { background: rgba(255, 255, 255, 0.4); transform: scale(1.1) rotate(15deg); }
+
+.head { max-width: 800px; margin: auto; position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; }
+.header-text h1 { font-size: clamp(2.8rem, 7vw, 4.5rem); margin: 0; line-height: 1; letter-spacing: -1px; animation: fadeInDown 0.8s ease forwards; text-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+.header-text .slogan { font-family: 'Fredoka', sans-serif; font-size: 1.1rem; font-weight: 600; color: var(--slogan-text); letter-spacing: 4px; text-transform: uppercase; margin-top: 12px; margin-bottom: 16px; animation: fadeInUp 0.8s ease 0.2s forwards; opacity: 0; }
+.header-text p { margin: 0; color: var(--header-sub); font-size: 1rem; max-width: 600px; animation: fadeInUp 0.8s ease 0.4s forwards; opacity: 0; }
+
+@keyframes fadeInDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: none; } }
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+
+nav { background: var(--white); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 100; box-shadow: 0 4px 20px rgba(22, 54, 74, 0.06); transition: background-color 0.4s ease, border-color 0.4s ease; }
+.navinner { max-width: 1100px; margin: auto; padding: 12px 16px; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; justify-content: center; }
+.navinner::-webkit-scrollbar { display: none; }
+.navbtn { border: 0; background: transparent; color: var(--ink); font-family: 'Montserrat', sans-serif; font-weight: 700; padding: 12px 18px; border-radius: 12px; white-space: nowrap; cursor: pointer; font-size: 0.9rem; transition: all 0.25s ease; display: flex; align-items: center; gap: 6px; }
+.navbtn:hover { background: #EAF6FC; color: var(--azul-logo); transform: translateY(-1px); }
+html.dark-mode .navbtn:hover { background: #0F172A; }
+.navbtn.active { background: var(--azul-logo); color: white; box-shadow: 0 4px 12px rgba(9, 145, 222, 0.3); }
+
+main { max-width: 1100px; margin: 34px auto; padding: 0 18px 60px; }
+.section { display: none; }
+.section.active { display: block; animation: fadeUp 0.4s ease forwards; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+.section-title { margin: 0 0 6px; font-size: 1.6rem; color: var(--marrom-escuro); display: flex; align-items: center; gap: 10px; }
+.intro { margin: 0 0 24px; color: var(--muted); font-size: 0.98rem; max-width: 720px; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+.card { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow); transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.4s ease; position: relative; overflow: hidden; }
+.card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 4px; background: linear-gradient(90deg, var(--azul-logo), var(--azul-inst)); opacity: 0; transition: opacity 0.3s ease; }
+.card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); }
+.card:hover::before { opacity: 1; }
+.card h3 { margin: 0 0 8px; font-size: 1.12rem; color: var(--marrom-escuro); }
+.card p { color: var(--muted); margin: 0 0 18px; font-size: 0.92rem; line-height: 1.55; }
+.cardicon { font-size: 28px; margin-bottom: 10px; display: inline-block; transition: transform 0.3s ease; }
+.card:hover .cardicon { transform: scale(1.15) rotate(-5deg); }
+
+a.action, button.action { display: inline-flex; align-items: center; justify-content: center; gap: 7px; text-decoration: none; border: 0; border-radius: 12px; padding: 12px 18px; background: var(--azul-logo); color: white; font-family: 'Montserrat', sans-serif; font-weight: 700; cursor: pointer; font-size: 0.9rem; transition: all 0.25s ease; box-shadow: 0 4px 12px rgba(9, 145, 222, 0.25); }
+a.action:hover, button.action:hover { background: #075985; transform: translateY(-2px); box-shadow: 0 6px 18px rgba(9, 145, 222, 0.35); }
+
+.video-card { padding: 0; overflow: hidden; }
+.video-card .details { padding: 18px; }
+.video-frame { aspect-ratio: 16/9; background: #102D40; position: relative; overflow: hidden; }
+.video-frame iframe { width: 100%; height: 100%; border: 0; transition: transform 0.4s ease; }
+.video-card:hover .video-frame iframe { transform: scale(1.02); }
+
+.legal-list { display: grid; gap: 14px; }
+.law { display: flex; align-items: center; justify-content: space-between; gap: 16px; background: var(--white); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; transition: all 0.25s ease, background-color 0.4s ease; }
+.law:hover { border-color: var(--azul-logo); box-shadow: 0 4px 16px rgba(9, 145, 222, 0.1); }
+.law strong { display: block; color: var(--marrom-escuro); font-size: 0.96rem; }
+.law small { color: var(--muted); font-size: 0.85rem; display: block; margin-top: 2px; }
+.law a { flex-shrink: 0; text-decoration: none; color: var(--azul-logo); font-weight: 700; font-size: 0.88rem; transition: color 0.2s ease; }
+.law a:hover { color: #075985; text-decoration: underline; }
+html.dark-mode .law a:hover { color: var(--azul-inst); }
+
+.welcome { background: linear-gradient(135deg, #EAF6FC 0%, #F5F9FC 100%); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; margin-bottom: 26px; position: relative; overflow: hidden; transition: background 0.4s ease, border-color 0.4s ease; }
+html.dark-mode .welcome { background: linear-gradient(135deg, #1E293B 0%, #0F172A 100%); }
+.welcome::after { content: '🎨'; position: absolute; right: 20px; top: 50%; transform: translateY(-50%); font-size: 60px; opacity: 0.15; pointer-events: none; }
+.welcome h2 { margin: 0 0 8px; font-size: 1.45rem; color: var(--azul-logo); }
+.welcome p { margin: 0; color: var(--muted); font-size: 0.96rem; max-width: 700px; }
+
+footer { text-align: center; color: var(--muted); padding: 30px 15px; border-top: 1px solid var(--line); font-size: 0.88rem; background: var(--white); transition: background-color 0.4s ease, border-color 0.4s ease; }
+footer strong { color: var(--azul-logo); font-family: 'Fredoka', sans-serif; }
+
+.reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.reveal.visible { opacity: 1; transform: none; }
+
+@media (max-width: 640px) {
+  .header-text h1 { font-size: 2.5rem; }
+  .header-text .slogan { font-size: 0.9rem; letter-spacing: 2px; }
+  .law { align-items: flex-start; flex-direction: column; gap: 8px; }
+  .navinner { padding: 8px 10px; justify-content: flex-start; }
+  .navbtn { padding: 10px 14px; font-size: 0.85rem; }
+  .welcome::after { display: none; }
+  .section-title { font-size: 1.35rem; }
+  .theme-toggle { top: 15px; right: 15px; width: 38px; height: 38px; font-size: 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <button class="theme-toggle" id="themeToggle" aria-label="Alternar modo claro e escuro">
+    <span id="themeIcon">🌙</span>
+  </button>
+  <div class="head">
+    <div class="header-text">
+      <h1>AdapArt</h1>
+      <div class="slogan">Arte &amp; Acessibilidade</div>
+      <p>Recursos e orientações para práticas inclusivas no ensino de Arte</p>
+    </div>
+  </div>
+</header>
+
+<nav aria-label="Menu principal">
+  <div class="navinner">
+    <button class="navbtn active" data-section="videos">▶ Vídeos</button>
+    <button class="navbtn" data-section="atividades">▤ Atividades adaptadas</button>
+    <button class="navbtn" data-section="cartoes">▧ Cartões de comunicação visual</button>
+    <button class="navbtn" data-section="leis">§ Normas legais</button>
+  </div>
+</nav>
+
+<main>
+  <div class="welcome reveal">
+    <h2>Bem-vindo(a) ao AdapArt!</h2>
+    <p>Um espaço de apoio ao professor de Arte, com vídeos, atividades adaptadas, cartões de comunicação visual e acesso à legislação relacionada à educação inclusiva. Acreditamos que a arte é para todos — e que a acessibilidade transforma.</p>
+  </div>
+
+  <section id="videos" class="section active">
+    <h2 class="section-title">🎬 Vídeos</h2>
+    <p class="intro">Assista aos vídeos diretamente nesta página. Se o vídeo não carregar, utilize o botão para abri-lo no YouTube.</p>
+
+    <div class="grid">
+      <article class="card video-card reveal">
+        <div class="video-frame">
+          <iframe src="https://www.youtube-nocookie.com/embed/vkbD-qwGxoU" title="Vídeo educativo 1" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+        <div class="details">
+          <h3>Vídeo 1</h3>
+          <a class="action" href="https://youtu.be/vkbD-qwGxoU" target="_blank" rel="noopener">Assistir no YouTube ↗</a>
+        </div>
+      </article>
+
+      <article class="card video-card reveal">
+        <div class="video-frame">
+          <iframe src="https://www.youtube-nocookie.com/embed/ebTr0Po1rJA" title="Vídeo educativo 2" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+        <div class="details">
+          <h3>Vídeo 2</h3>
+          <a class="action" href="https://youtu.be/ebTr0Po1rJA" target="_blank" rel="noopener">Assistir no YouTube ↗</a>
+        </div>
+      </article>
+
+      <article class="card video-card reveal">
+        <div class="video-frame">
+          <iframe src="https://www.youtube-nocookie.com/embed/spfA7lV05Gc" title="Vídeo educativo 3" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+        <div class="details">
+          <h3>Vídeo 3</h3>
+          <a class="action" href="https://youtu.be/spfA7lV05Gc" target="_blank" rel="noopener">Assistir no YouTube ↗</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="atividades" class="section">
+    <h2 class="section-title">🧩 Atividades adaptadas</h2>
+    <p class="intro">Escolha um eixo temático para acessar a pasta de atividades correspondente no Google Drive.</p>
+
+    <div class="grid">
+      <article class="card reveal">
+        <div class="cardicon">🏛️</div>
+        <h3>História da Arte</h3>
+        <p>Atividades e propostas relacionadas aos períodos, movimentos e produções artísticas ao longo da história.</p>
+        <a class="action" href="https://drive.google.com/drive/folders/1cQsnxLEmlJZ5RQnXLCgdiddnlxh0swGa?usp=drive_link" target="_blank" rel="noopener">Acessar atividades ↗</a>
+      </article>
+
+      <article class="card reveal">
+        <div class="cardicon">🎭</div>
+        <h3>Manifestações Culturais</h3>
+        <p>Materiais sobre manifestações culturais, tradições, identidades e expressões artísticas.</p>
+        <a class="action" href="https://drive.google.com/drive/folders/1lrwpzERePkuGfLx-k5BOqQu_d98qhp_h?usp=drive_link" target="_blank" rel="noopener">Acessar atividades ↗</a>
+      </article>
+
+      <article class="card reveal">
+        <div class="cardicon">🎵</div>
+        <h3>Música</h3>
+        <p>Atividades adaptadas para explorar sons, ritmos, instrumentos e elementos da linguagem musical.</p>
+        <a class="action" href="https://drive.google.com/drive/folders/1jg8Z2PH7hPjZP0w7Xp9YfYV0WikMSKff?usp=sharing" target="_blank" rel="noopener">Acessar atividades ↗</a>
+      </article>
+    </div>
+  </section>
+
+  <section id="cartoes" class="section">
+    <h2 class="section-title">Cartões de comunicação visual</h2>
+    <p class="intro">Acesse a pasta de cartões de comunicação visual disponibilizada no Google Drive.</p>
+
+    <div class="card reveal">
+      <h3>Biblioteca de cartões visuais</h3>
+      <p>Materiais visuais de apoio à comunicação, à compreensão de orientações e à organização das atividades.</p>
+      <a class="action" href="https://drive.google.com/drive/folders/17l0AR7lmpeTMfEo5Py8g_vfKWKsuLaLE?usp=drive_link" target="_blank" rel="noopener">Abrir cartões no Google Drive ↗</a>
+    </div>
+  </section>
+
+  <section id="leis" class="section">
+    <h2 class="section-title">⚖️ Normas legais</h2>
+    <p class="intro">Consulte os principais marcos legais relacionados aos direitos da pessoa com deficiência, à educação especial e à inclusão escolar.</p>
+
+    <div class="legal-list">
+      <article class="law reveal">
+        <div>
+          <strong>1. Lei nº 12.764/2012 — Lei Berenice Piana</strong>
+          <small>Institui a Política Nacional de Proteção dos Direitos da Pessoa com TEA.</small>
+        </div>
+        <a href="https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2012/lei/l12764.htm" target="_blank" rel="noopener">Consultar ↗</a>
+      </article>
+
+      <article class="law reveal">
+        <div>
+          <strong>2. Lei nº 13.146/2015 — Lei Brasileira de Inclusão</strong>
+          <small>Institui o Estatuto da Pessoa com Deficiência.</small>
+        </div>
+        <a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13146.htm" target="_blank" rel="noopener">Consultar ↗</a>
+      </article>
+
+      <article class="law reveal">
+        <div>
+          <strong>3. Lei nº 9.394/1996 — LDB</strong>
+          <small>Estabelece as diretrizes e bases da educação nacional.</small>
+        </div>
+        <a href="https://www.planalto.gov.br/ccivil_03/leis/l9394.htm" target="_blank" rel="noopener">Consultar ↗</a>
+      </article>
+
+      <article class="law reveal">
+        <div>
+          <strong>4. Lei nº 13.977/2020 — Lei Romeo Mion</strong>
+          <small>Cria a Carteira de Identificação da Pessoa com TEA (Ciptea).</small>
+        </div>
+        <a href="https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2020/lei/l13977.htm" target="_blank" rel="noopener">Consultar ↗</a>
+      </article>
+
+      <article class="law reveal">
+        <div>
+          <strong>5. Constituição Federal de 1988 — artigos 205 e 208</strong>
+          <small>Trata do direito à educação e do dever do Estado, incluindo o atendimento educacional especializado.</small>
+        </div>
+        <a href="https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm" target="_blank" rel="noopener">Consultar ↗</a>
+      </article>
+
+      <article class="law reveal">
+        <div>
+          <strong>6. Decreto nº 7.611/2011</strong>
+          <small>Dispõe sobre a educação especial e o atendimento educacional especializado.</small>
+        </div>
+        <a href="https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/decreto/d7611.htm" target="_blank" rel="noopener">Consultar ↗</a>
+      </article>
+
+      <article class="law reveal">
+        <div>
+          <strong>7. Decreto nº 8.368/2014</strong>
+          <small>Regulamenta a Lei nº 12.764/2012.</small>
+        </div>
+        <a href="https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2014/decreto/d8368.htm" target="_blank" rel="noopener">Consultar ↗</a>
+      </article>
+
+      <article class="law reveal">
+        <div>
+          <strong>8. Lei nº 8.069/1990 — ECA, artigo 54</strong>
+          <small>Dispõe sobre os direitos da criança e do adolescente, incluindo o direito à educação.</small>
+        </div>
+        <a href="https://www.planalto.gov.br/ccivil_03/leis/l8069.htm" target="_blank" rel="noopener">Consultar ↗</a>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <strong>AdapArt — Arte &amp; Acessibilidade</strong>
+  <br>
+  Recursos de apoio ao ensino de Arte em uma perspectiva inclusiva.
+</footer>
+
+<script>
+const buttons = document.querySelectorAll('.navbtn');
+const sections = document.querySelectorAll('.section');
+buttons.forEach(button => {
+  button.addEventListener('click', () => {
+    const target = button.dataset.section;
+    buttons.forEach(item => { item.classList.toggle('active', item === button); item.setAttribute('aria-selected', item === button); });
+    sections.forEach(section => { section.classList.toggle('active', section.id === target); });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+});
+
+const revealElements = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); } });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+revealElements.forEach(el => observer.observe(el));
+
+buttons.forEach(button => { button.setAttribute('role', 'tab'); button.setAttribute('aria-selected', button.classList.contains('active')); });
+
+const themeToggleBtn = document.getElementById('themeToggle');
+const themeIcon = document.getElementById('themeIcon');
+const htmlElement = document.documentElement;
+function updateIcon() {
+  if (htmlElement.classList.contains('dark-mode')) { themeIcon.textContent = '☀️'; themeToggleBtn.setAttribute('aria-label', 'Mudar para modo claro'); }
+  else { themeIcon.textContent = '🌙'; themeToggleBtn.setAttribute('aria-label', 'Mudar para modo escuro'); }
+}
+updateIcon();
+themeToggleBtn.addEventListener('click', () => {
+  htmlElement.classList.toggle('dark-mode');
+  if (htmlElement.classList.contains('dark-mode')) { localStorage.setItem('theme', 'dark'); } else { localStorage.setItem('theme', 'light'); }
+  updateIcon();
+});
+</script>
+</body>
+</html>
